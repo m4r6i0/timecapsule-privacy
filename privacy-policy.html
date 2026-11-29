@@ -19,7 +19,7 @@
 <p class="muted"><a href="politica-de-privacidade.html">Versão em português</a></p>
 <h1>TimeCapsule Privacy Policy</h1>
 <p class="muted">Applies to: TimeCapsule Companion (Android app, package com.timecapsule.companion) and TimeCapsule
-(HUAWEI wearable app, com.timecapsule.watch).<br>Last updated: November 28, 2026</p>
+(HUAWEI wearable app, com.timecapsule.watch).<br>Last updated: November 29, 2026</p>
 
 <p>TimeCapsule is a non-commercial app that shows vintage-style (1980s) digital watch faces on a HUAWEI WATCH GT 5 Pro.
 TimeCapsule Companion runs on your Android phone and sends one piece of information to the watch: the current outdoor
@@ -35,8 +35,8 @@ temperature. This policy explains what data the apps use, why, and what your cho
 <tr><td>Phone location (latitude and longitude, rounded to 2 decimal places, about 1 km)</td>
 <td>Only on your phone, inside TimeCapsule Companion</td>
 <td>To look up the outdoor temperature where you are</td>
-<td>Not stored. Sent only to the weather service in section 3 to get the temperature.</td></tr>
-<tr><td>Outdoor temperature (a number in °C)</td>
+<td>Not stored. Used only to ask the weather services in section 3 for the temperature.</td></tr>
+<tr><td>Outdoor temperature (a number in °C) and the time it was measured</td>
 <td>Phone and watch</td>
 <td>To show it on the watch face</td>
 <td>The last value is kept on the phone and on the watch so it can be shown again. It is not sent anywhere else.</td></tr>
@@ -51,10 +51,16 @@ serial numbers. The apps have no user accounts, no advertising, no analytics and
 
 <h2>3. Third parties</h2>
 <ul>
-<li><strong>Open-Meteo</strong> (<a href="https://open-meteo.com/">open-meteo.com</a>): TimeCapsule Companion sends the
-rounded coordinates to Open-Meteo's public weather service to get the current temperature. As with any internet request,
-Open-Meteo also receives your phone's IP address. See
-<a href="https://open-meteo.com/en/terms">Open-Meteo's terms and privacy information</a>.</li>
+<li><strong>NOAA Aviation Weather Center</strong> (<a href="https://aviationweather.gov/">aviationweather.gov</a>,
+U.S. National Weather Service): the temperature comes from the weather report (METAR) of the nearest airport, which is a
+measured value. To find it, TimeCapsule Companion asks this public service for the reports in a search area of about
+110 km around your rounded location (the center of the area is the rounded location). As with any internet request, the
+service also receives your phone's IP address. See the
+<a href="https://www.weather.gov/privacy">National Weather Service privacy policy</a>.</li>
+<li><strong>Open-Meteo</strong> (<a href="https://open-meteo.com/">open-meteo.com</a>): used only when there is no
+airport report within 50 km or the service above does not answer. TimeCapsule Companion then sends the rounded
+coordinates to Open-Meteo's public weather service to get the current temperature, and Open-Meteo also receives your
+phone's IP address. See <a href="https://open-meteo.com/en/terms">Open-Meteo's terms and privacy information</a>.</li>
 <li><strong>HUAWEI Wear Engine and HUAWEI Health</strong>: the companion app uses the HUAWEI Wear Engine SDK to
 communicate with the watch through the HUAWEI Health app. Huawei processes data according to its own terms; see the
 <a href="https://developer.huawei.com/consumer/en/doc/connectivity-Guides/sdk-data-security-0000000000019123">Wear
@@ -66,14 +72,14 @@ Engine SDK Privacy and Security Statement</a>.</li>
 <ul>
 <li><strong>Location</strong> (Android): used only while the companion app is open, to get the temperature. You can deny
 it; the app then cannot show or send the temperature.</li>
-<li><strong>Internet</strong> (Android): used only for the Open-Meteo request.</li>
+<li><strong>Internet</strong> (Android): used only for the weather requests in section 3.</li>
 <li><strong>Huawei wearable capabilities: Basic device information</strong> (HUAWEI Health): used to find the watch and
 send the temperature to TimeCapsule. You can revoke it at any time in HUAWEI Health: Me &gt; Settings &gt; Device
 capabilities.</li>
 </ul>
 
 <h2>5. Security</h2>
-<p>Data stays on your devices except for the Open-Meteo request, which uses HTTPS. The temperature value saved on the
+<p>Data stays on your devices except for the weather requests in section 3, which use HTTPS. The temperature value saved on the
 phone is stored in the app's private, encrypted storage. Data between the phone and the watch travels through HUAWEI
 Wear Engine.</p>
 
