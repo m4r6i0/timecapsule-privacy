@@ -23,49 +23,60 @@ com.timecapsule.companion) e TimeCapsule
 (app para relógio HUAWEI, com.timecapsule.watch).<br>Última atualização: 29 de novembro de 2026</p>
 
 <p>O TimeCapsule é um app sem fins comerciais que exibe mostradores digitais em estilo retrô (anos 80) no HUAWEI WATCH
-GT 5 Pro. O TimeCapsule Companion roda no seu celular Android ou iPhone e envia uma única informação ao relógio: a
-temperatura ambiente atual, com a hora em que foi medida. Esta política explica quais dados os apps usam, por quê, e quais são as suas escolhas.</p>
+GT 5 Pro. Os mostradores exibem a temperatura ambiente atual. O TimeCapsule a obtém no próprio relógio: usa o GPS do
+relógio para encontrar o aeroporto mais próximo e lê o boletim meteorológico desse aeroporto. O TimeCapsule Companion é
+um app opcional para celular, ainda em desenvolvimento, que pode enviar a temperatura ao relógio. Esta política explica
+quais dados os apps usam, por quê, e quais são as suas escolhas.</p>
 
-<h2>1. Responsável</h2>
+<h2>1. Quem é o responsável</h2>
 <p>O controlador dos dados descritos aqui é o desenvolvedor do TimeCapsule: <strong>Marcio Costa de Carvalho</strong>,
 <strong>São Paulo, Brasil</strong>. Contato: <strong><a href="mailto:timecapsule.privacy@outlook.com">timecapsule.privacy@outlook.com</a></strong>.</p>
 
-<h2>2. Dados utilizados</h2>
+<h2>2. Dados que usamos</h2>
 <table>
-<tr><th>Dado</th><th>Onde é usado</th><th>Para quê</th><th>Guarda / compartilhamento</th></tr>
-<tr><td>Localização do celular (latitude e longitude arredondadas em 2 casas decimais, cerca de 1 km)</td>
+<tr><th>Dado</th><th>Onde é usado</th><th>Para quê</th><th>Guardado / compartilhado</th></tr>
+<tr><td>Localização do relógio pelo GPS do relógio (latitude e longitude arredondadas em 2 casas decimais, cerca de 1 km)</td>
+<td>No relógio, dentro do TimeCapsule</td>
+<td>Encontrar o aeroporto mais próximo (até 50 km) cujo boletim meteorológico fornece a temperatura</td>
+<td>A localização arredondada e o aeroporto escolhido ficam guardados no armazenamento do TimeCapsule no relógio, para que
+o GPS não seja ligado de novo quando você troca de mostrador em até 15 minutos. É usada apenas para pedir ao serviço de
+clima da seção 3 os boletins da região.</td></tr>
+<tr><td>Localização do celular (somente TimeCapsule Companion; arredondada em 2 casas decimais, cerca de 1 km)</td>
 <td>Somente no celular, dentro do TimeCapsule Companion</td>
 <td>Consultar a temperatura ambiente onde você está</td>
 <td>Não é guardada. É usada apenas para pedir a temperatura aos serviços de clima da seção 3.</td></tr>
 <tr><td>Temperatura ambiente (um número em °C) e a hora em que foi medida</td>
-<td>Celular e relógio</td>
+<td>Relógio (e celular, se o TimeCapsule Companion for usado)</td>
 <td>Exibi-la no mostrador do relógio</td>
-<td>O último valor fica guardado no celular e no relógio para ser exibido de novo. Não é enviado a nenhum outro lugar.</td></tr>
+<td>O último valor fica guardado para ser exibido de novo. Não é enviado a nenhum outro lugar.</td></tr>
 <tr><td>Informações do relógio pareado fornecidas pelo HUAWEI Wear Engine (nome do aparelho, estado da conexão, se o
 TimeCapsule está instalado e em execução)</td>
-<td>Somente no celular</td>
+<td>Somente no celular, dentro do TimeCapsule Companion</td>
 <td>Encontrar o seu relógio e enviar a temperatura ao TimeCapsule</td>
 <td>Não são guardadas nem enviadas a lugar nenhum.</td></tr>
 </table>
-<p><strong>Não</strong> coletamos dados de saúde ou de atividade física, dados de conta, contatos, identificadores de
-publicidade nem números de série de aparelhos. Os apps não têm contas de usuário, publicidade, estatísticas de uso nem
-servidores próprios.</p>
+<p>Não coletamos dados de saúde ou atividade física, dados de conta, contatos, identificadores de publicidade nem números
+de série de aparelhos. Os apps não têm contas de usuário, publicidade, análise de uso nem servidores próprios.</p>
 
 <h2>3. Terceiros</h2>
 <ul>
 <li><strong>NOAA Aviation Weather Center</strong> (<a href="https://aviationweather.gov/">aviationweather.gov</a>,
 Serviço Meteorológico Nacional dos EUA): a temperatura vem do boletim meteorológico (METAR) do aeroporto mais próximo,
-que é um valor medido. Para encontrá-lo, o TimeCapsule Companion pede a esse serviço público os boletins de uma área de
-busca de cerca de 110 km em volta da sua localização arredondada (o centro da área é a localização arredondada). Como em
-qualquer requisição pela internet, o serviço também recebe o endereço IP do seu celular. Consulte a
+que é um valor medido. Para encontrar o aeroporto, o TimeCapsule pede a esse serviço público os boletins de uma área de
+busca de cerca de 110 km em volta da localização arredondada (o centro da área é a localização arredondada); depois disso
+pede apenas o boletim do aeroporto escolhido, a cada 15 minutos enquanto um mostrador está aberto. O TimeCapsule
+Companion, se usado, faz o mesmo a partir do celular. Como em qualquer requisição pela internet, o serviço também recebe
+o endereço IP da conexão usada. Consulte a
 <a href="https://www.weather.gov/privacy">política de privacidade do National Weather Service</a>.</li>
-<li><strong>Open-Meteo</strong> (<a href="https://open-meteo.com/">open-meteo.com</a>): usado apenas quando não há
-boletim de aeroporto a até 50 km ou o serviço acima não responde. Nesse caso o TimeCapsule Companion envia as
+<li><strong>Open-Meteo</strong> (<a href="https://open-meteo.com/">open-meteo.com</a>): usado apenas pelo TimeCapsule
+Companion, e só quando não há boletim de aeroporto a até 50 km ou o serviço acima não responde. Nesse caso o app envia as
 coordenadas arredondadas ao serviço público de clima do Open-Meteo para obter a temperatura atual, e o Open-Meteo também
 recebe o endereço IP do seu celular. Consulte os
 <a href="https://open-meteo.com/en/terms">termos e as informações de privacidade do Open-Meteo</a>.</li>
-<li><strong>HUAWEI Wear Engine e HUAWEI Health (Saúde)</strong>: o app do celular usa o SDK HUAWEI Wear Engine para se
-comunicar com o relógio por meio do app HUAWEI Health. A Huawei trata os dados conforme os próprios termos; consulte a
+<li><strong>HUAWEI Health (Saúde) e HUAWEI Wear Engine</strong>: o relógio acessa a internet por meio do app HUAWEI
+Health do celular com que está pareado, então as requisições de clima acima passam por ele. O TimeCapsule Companion usa o
+SDK HUAWEI Wear Engine para se comunicar com o relógio por meio do app HUAWEI Health. A Huawei trata os dados conforme os
+próprios termos; consulte a
 <a href="https://developer.huawei.com/consumer/en/doc/connectivity-Guides/sdk-data-security-0000000000019123">Declaração
 de Privacidade e Segurança do SDK Wear Engine</a>.</li>
 </ul>
@@ -73,20 +84,24 @@ de Privacidade e Segurança do SDK Wear Engine</a>.</li>
 
 <h2>4. Permissões</h2>
 <ul>
-<li><strong>Localização</strong> (Android; no iPhone, "Durante o Uso do App"): usada apenas enquanto o app do celular está aberto, para obter a temperatura.
-Você pode negá-la; nesse caso o app não consegue exibir nem enviar a temperatura.</li>
-<li><strong>Internet</strong> (Android; no iPhone não há pedido de permissão): usada apenas para as requisições de
-clima da seção 3.</li>
-<li><strong>Recursos de wearables Huawei: Informações básicas do dispositivo</strong> (HUAWEI Health): usada para
-encontrar o relógio e enviar a temperatura ao TimeCapsule. Você pode revogá-la a qualquer momento no HUAWEI Health:
-Me &gt; Settings &gt; Device capabilities (caminho indicado pela Huawei em inglês; os nomes dos menus
+<li><strong>Localização</strong> (relógio, TimeCapsule): usada apenas enquanto um mostrador do TimeCapsule está aberto.
+O GPS é ligado até encontrar a primeira posição (no máximo 3 minutos) e depois é desligado. Se você negá-la, o TimeCapsule
+usa o aeroporto escolhido antes, se houver; senão o mostrador exibe "--" na temperatura.</li>
+<li><strong>Localização</strong> (TimeCapsule Companion: Android; no iPhone, "Durante o Uso do App"): usada apenas
+enquanto o app do celular está aberto, para obter a temperatura. Você pode negá-la; nesse caso o app não consegue exibir
+nem enviar a temperatura.</li>
+<li><strong>Internet</strong> (TimeCapsule Companion no Android; no iPhone e no relógio não há pedido de permissão):
+usada apenas para as requisições de clima da seção 3.</li>
+<li><strong>Recursos de wearables Huawei: Informações básicas do dispositivo</strong> (HUAWEI Health, somente TimeCapsule
+Companion): usada para encontrar o relógio e enviar a temperatura ao TimeCapsule. Você pode revogá-la a qualquer momento
+no HUAWEI Health: Me &gt; Settings &gt; Device capabilities (caminho indicado pela Huawei em inglês; os nomes dos menus
 aparecem traduzidos conforme o idioma do celular).</li>
 </ul>
 
 <h2>5. Segurança</h2>
-<p>Os dados ficam nos seus aparelhos, exceto as requisições de clima da seção 3, feitas por HTTPS. A temperatura guardada no
-celular fica no armazenamento privado e criptografado do app. Os dados entre o celular e o relógio trafegam pelo HUAWEI
-Wear Engine.</p>
+<p>Os dados ficam nos seus aparelhos, exceto as requisições de clima da seção 3, feitas por HTTPS. O TimeCapsule guarda
+os seus dados no próprio armazenamento no relógio. A temperatura guardada pelo TimeCapsule Companion fica no
+armazenamento privado e criptografado do app. Os dados entre o celular e o relógio trafegam pelo HUAWEI Wear Engine.</p>
 
 <h2>6. Seus direitos</h2>
 <p>Como não guardamos dados sobre você em nenhum servidor, não há nada a acessar, corrigir ou apagar remotamente. Você
