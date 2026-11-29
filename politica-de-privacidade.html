@@ -24,7 +24,7 @@ com.timecapsule.companion) e TimeCapsule
 
 <p>O TimeCapsule é um app sem fins comerciais que exibe mostradores digitais em estilo retrô (anos 80) no HUAWEI WATCH
 GT 5 Pro. Os mostradores exibem a temperatura ambiente atual. O TimeCapsule a obtém no próprio relógio: usa o GPS do
-relógio para encontrar o aeroporto mais próximo e lê o boletim meteorológico desse aeroporto. O TimeCapsule Companion é
+relógio para saber onde você está e pede a um serviço público de clima a temperatura atual nesse ponto. O TimeCapsule Companion é
 um app opcional para celular, ainda em desenvolvimento, que pode enviar a temperatura ao relógio. Esta política explica
 quais dados os apps usam, por quê, e quais são as suas escolhas.</p>
 
@@ -37,10 +37,10 @@ quais dados os apps usam, por quê, e quais são as suas escolhas.</p>
 <tr><th>Dado</th><th>Onde é usado</th><th>Para quê</th><th>Guardado / compartilhado</th></tr>
 <tr><td>Localização do relógio pelo GPS do relógio (latitude e longitude arredondadas em 2 casas decimais, cerca de 1 km)</td>
 <td>No relógio, dentro do TimeCapsule</td>
-<td>Encontrar o aeroporto mais próximo (até 50 km) cujo boletim meteorológico fornece a temperatura</td>
-<td>A localização arredondada e o aeroporto escolhido ficam guardados no armazenamento do TimeCapsule no relógio, para que
-o GPS não seja ligado de novo quando você troca de mostrador em até 15 minutos. É usada apenas para pedir ao serviço de
-clima da seção 3 os boletins da região.</td></tr>
+<td>Consultar a temperatura ambiente onde você está</td>
+<td>A localização arredondada fica guardada no armazenamento do TimeCapsule no relógio, para que a temperatura apareça
+enquanto o GPS ainda procura e para que o GPS não seja ligado de novo quando você troca de mostrador em até 15 minutos.
+É usada apenas para pedir a temperatura ao serviço de clima da seção 3.</td></tr>
 <tr><td>Localização do celular (somente TimeCapsule Companion; arredondada em 2 casas decimais, cerca de 1 km)</td>
 <td>Somente no celular, dentro do TimeCapsule Companion</td>
 <td>Consultar a temperatura ambiente onde você está</td>
@@ -60,19 +60,20 @@ de série de aparelhos. Os apps não têm contas de usuário, publicidade, anál
 
 <h2>3. Terceiros</h2>
 <ul>
-<li><strong>NOAA Aviation Weather Center</strong> (<a href="https://aviationweather.gov/">aviationweather.gov</a>,
-Serviço Meteorológico Nacional dos EUA): a temperatura vem do boletim meteorológico (METAR) do aeroporto mais próximo,
-que é um valor medido. Para encontrar o aeroporto, o TimeCapsule pede a esse serviço público os boletins de uma área de
-busca de cerca de 110 km em volta da localização arredondada (o centro da área é a localização arredondada); depois disso
-pede apenas o boletim do aeroporto escolhido, a cada 15 minutos enquanto um mostrador está aberto. O TimeCapsule
-Companion, se usado, faz o mesmo a partir do celular. Como em qualquer requisição pela internet, o serviço também recebe
-o endereço IP da conexão usada. Consulte a
-<a href="https://www.weather.gov/privacy">política de privacidade do National Weather Service</a>.</li>
-<li><strong>Open-Meteo</strong> (<a href="https://open-meteo.com/">open-meteo.com</a>): usado apenas pelo TimeCapsule
-Companion, e só quando não há boletim de aeroporto a até 50 km ou o serviço acima não responde. Nesse caso o app envia as
-coordenadas arredondadas ao serviço público de clima do Open-Meteo para obter a temperatura atual, e o Open-Meteo também
-recebe o endereço IP do seu celular. Consulte os
+<li><strong>Open-Meteo</strong> (<a href="https://open-meteo.com/">open-meteo.com</a>): o TimeCapsule no relógio
+envia as coordenadas arredondadas ao serviço público de clima do Open-Meteo para obter a temperatura atual nesse ponto:
+ao abrir um mostrador, quando a posição muda e a cada 15 minutos enquanto um mostrador está aberto (o Open-Meteo
+atualiza esse valor a cada 15 minutos). O TimeCapsule Companion, se usado, envia a ele as coordenadas arredondadas do
+celular só quando não há boletim de aeroporto a até 50 km ou o serviço abaixo não responde. Como em qualquer requisição
+pela internet, o Open-Meteo também recebe o endereço IP da conexão usada. Consulte os
 <a href="https://open-meteo.com/en/terms">termos e as informações de privacidade do Open-Meteo</a>.</li>
+<li><strong>NOAA Aviation Weather Center</strong> (<a href="https://aviationweather.gov/">aviationweather.gov</a>,
+Serviço Meteorológico Nacional dos EUA): usado apenas pelo TimeCapsule Companion. A temperatura vem do boletim
+meteorológico (METAR) do aeroporto mais próximo, que é um valor medido. Para encontrar o aeroporto, o app pede a esse
+serviço público os boletins de uma área de busca de cerca de 110 km em volta da localização arredondada do celular (o
+centro da área é a localização arredondada). Como em qualquer requisição pela internet, o serviço também recebe o
+endereço IP da conexão usada. Consulte a
+<a href="https://www.weather.gov/privacy">política de privacidade do National Weather Service</a>.</li>
 <li><strong>HUAWEI Health (Saúde) e HUAWEI Wear Engine</strong>: o relógio acessa a internet por meio do app HUAWEI
 Health do celular com que está pareado, então as requisições de clima acima passam por ele. O TimeCapsule Companion usa o
 SDK HUAWEI Wear Engine para se comunicar com o relógio por meio do app HUAWEI Health. A Huawei trata os dados conforme os
@@ -86,7 +87,7 @@ de Privacidade e Segurança do SDK Wear Engine</a>.</li>
 <ul>
 <li><strong>Localização</strong> (relógio, TimeCapsule): usada apenas enquanto um mostrador do TimeCapsule está aberto.
 O GPS é ligado até encontrar a primeira posição, ou até o mostrador ser fechado, e depois é desligado. Se você negá-la, o TimeCapsule
-usa o aeroporto escolhido antes, se houver; senão o mostrador exibe "--" na temperatura.</li>
+usa a localização arredondada encontrada antes, se houver; senão o mostrador exibe "--" na temperatura.</li>
 <li><strong>Localização</strong> (TimeCapsule Companion: Android; no iPhone, "Durante o Uso do App"): usada apenas
 enquanto o app do celular está aberto, para obter a temperatura. Você pode negá-la; nesse caso o app não consegue exibir
 nem enviar a temperatura.</li>
