@@ -20,11 +20,11 @@
 <h1>TimeCapsule Privacy Policy</h1>
 <p class="muted">Applies to: TimeCapsule Companion (Android app, package com.timecapsule.companion; iPhone app, bundle ID
 com.timecapsule.companion) and TimeCapsule
-(HUAWEI wearable app, com.timecapsule.watch).<br>Last updated: November 29, 2026</p>
+(HUAWEI wearable app, com.timecapsule.watch).<br>Last updated: December 2, 2026</p>
 
 <p>TimeCapsule is a non-commercial app that shows vintage-style (1980s) digital watch faces on a HUAWEI WATCH GT 5 Pro.
 The faces show the current outdoor temperature. TimeCapsule gets it on the watch itself: it uses the watch GPS to find
-where you are and asks a public weather service for the current temperature at that point. TimeCapsule Companion is an optional phone app, still in
+where you are (while the GPS has not found a position yet, an approximate location derived from the IP address of the connection) and asks a public weather service for the current temperature at that point. TimeCapsule Companion is an optional phone app, still in
 development, that can send the temperature to the watch. This policy explains what data the apps use, why, and what your
 choices are.</p>
 
@@ -45,6 +45,10 @@ weather service in section 3 for the temperature.</td></tr>
 <td>Only on your phone, inside TimeCapsule Companion</td>
 <td>To look up the outdoor temperature where you are</td>
 <td>Not stored. Used only to ask the weather services in section 3 for the temperature.</td></tr>
+<tr><td>Approximate location from the network (city or region, derived from the IP address of the connection; rounded to 2 decimal places)</td>
+<td>On the watch, inside TimeCapsule</td>
+<td>Show the temperature while the watch GPS has not found a position yet</td>
+<td>Not stored: kept only in memory while the face is open and discarded when the GPS finds a position. Used only to ask the weather service in section 3 for the temperature.</td></tr>
 <tr><td>Outdoor temperature (a number in °C) and the time it was measured</td>
 <td>Watch (and phone, if TimeCapsule Companion is used)</td>
 <td>To show it on the watch face</td>
@@ -60,6 +64,7 @@ serial numbers. The apps have no user accounts, no advertising, no analytics and
 
 <h2>3. Third parties</h2>
 <ul>
+<li><strong>ipwho.is</strong> (<a href="https://ipwho.is/">ipwho.is</a>) and, if it does not answer, <strong>GeoJS</strong> (<a href="https://www.geojs.io/">geojs.io</a>): only when the watch has no GPS position at all, TimeCapsule asks one of these services for the approximate location of the connection. No data is sent besides the request itself; as with any request over the internet, the service receives the IP address of the connection used (usually the paired phone's).</li>
 <li><strong>Open-Meteo</strong> (<a href="https://open-meteo.com/">open-meteo.com</a>): TimeCapsule on the watch
 sends the rounded coordinates to Open-Meteo's public weather service to get the current temperature at that point:
 when a face is opened, when the position changes, and every 15 minutes while a face is open (Open-Meteo updates this
@@ -85,7 +90,7 @@ Engine SDK Privacy and Security Statement</a>.</li>
 <ul>
 <li><strong>Location</strong> (watch, TimeCapsule): used only while a TimeCapsule face is open. The GPS is turned on
 until the first position is found, or until the face is closed, and then turned off. If you deny it, TimeCapsule uses the rounded
-location found before, if any; otherwise the face shows "--" for the temperature.</li>
+location found before, if any; otherwise the approximate location from the network (section 3); with neither, the face shows "--" for the temperature.</li>
 <li><strong>Location</strong> (TimeCapsule Companion: Android; on iPhone, "While Using the App"): used only while the
 companion app is open, to get the temperature. You can deny it; the app then cannot show or send the temperature.</li>
 <li><strong>Internet</strong> (TimeCapsule Companion on Android; on iPhone and on the watch no permission is asked): used

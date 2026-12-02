@@ -20,11 +20,11 @@
 <h1>Política de Privacidade do TimeCapsule</h1>
 <p class="muted">Aplica-se a: TimeCapsule Companion (app Android, pacote com.timecapsule.companion; app para iPhone, bundle ID
 com.timecapsule.companion) e TimeCapsule
-(app para relógio HUAWEI, com.timecapsule.watch).<br>Última atualização: 29 de novembro de 2026</p>
+(app para relógio HUAWEI, com.timecapsule.watch).<br>Última atualização: 2 de dezembro de 2026</p>
 
 <p>O TimeCapsule é um app sem fins comerciais que exibe mostradores digitais em estilo retrô (anos 80) no HUAWEI WATCH
 GT 5 Pro. Os mostradores exibem a temperatura ambiente atual. O TimeCapsule a obtém no próprio relógio: usa o GPS do
-relógio para saber onde você está e pede a um serviço público de clima a temperatura atual nesse ponto. O TimeCapsule Companion é
+relógio para saber onde você está (enquanto o GPS ainda não achou a posição, uma localização aproximada obtida pelo endereço IP da conexão) e pede a um serviço público de clima a temperatura atual nesse ponto. O TimeCapsule Companion é
 um app opcional para celular, ainda em desenvolvimento, que pode enviar a temperatura ao relógio. Esta política explica
 quais dados os apps usam, por quê, e quais são as suas escolhas.</p>
 
@@ -45,6 +45,10 @@ enquanto o GPS ainda procura e para que o GPS não seja ligado de novo quando vo
 <td>Somente no celular, dentro do TimeCapsule Companion</td>
 <td>Consultar a temperatura ambiente onde você está</td>
 <td>Não é guardada. É usada apenas para pedir a temperatura aos serviços de clima da seção 3.</td></tr>
+<tr><td>Localização aproximada pela rede (cidade ou região, obtida pelo endereço IP da conexão; arredondada em 2 casas decimais)</td>
+<td>No relógio, dentro do TimeCapsule</td>
+<td>Exibir a temperatura enquanto o GPS do relógio ainda não encontrou a posição</td>
+<td>Não é guardada: fica só na memória enquanto o mostrador está aberto e é descartada quando o GPS encontra a posição. É usada apenas para pedir a temperatura ao serviço de clima desta seção 3.</td></tr>
 <tr><td>Temperatura ambiente (um número em °C) e a hora em que foi medida</td>
 <td>Relógio (e celular, se o TimeCapsule Companion for usado)</td>
 <td>Exibi-la no mostrador do relógio</td>
@@ -60,6 +64,7 @@ de série de aparelhos. Os apps não têm contas de usuário, publicidade, anál
 
 <h2>3. Terceiros</h2>
 <ul>
+<li><strong>ipwho.is</strong> (<a href="https://ipwho.is/">ipwho.is</a>) e, se ele não responder, <strong>GeoJS</strong> (<a href="https://www.geojs.io/">geojs.io</a>): só quando o relógio não tem nenhuma posição do GPS, o TimeCapsule pede a um desses serviços a localização aproximada da conexão. Nenhum dado é enviado além da própria requisição; como em qualquer requisição pela internet, o serviço recebe o endereço IP da conexão usada (normalmente a do celular pareado).</li>
 <li><strong>Open-Meteo</strong> (<a href="https://open-meteo.com/">open-meteo.com</a>): o TimeCapsule no relógio
 envia as coordenadas arredondadas ao serviço público de clima do Open-Meteo para obter a temperatura atual nesse ponto:
 ao abrir um mostrador, quando a posição muda e a cada 15 minutos enquanto um mostrador está aberto (o Open-Meteo
@@ -87,7 +92,7 @@ de Privacidade e Segurança do SDK Wear Engine</a>.</li>
 <ul>
 <li><strong>Localização</strong> (relógio, TimeCapsule): usada apenas enquanto um mostrador do TimeCapsule está aberto.
 O GPS é ligado até encontrar a primeira posição, ou até o mostrador ser fechado, e depois é desligado. Se você negá-la, o TimeCapsule
-usa a localização arredondada encontrada antes, se houver; senão o mostrador exibe "--" na temperatura.</li>
+usa a localização arredondada encontrada antes, se houver; senão, a localização aproximada pela rede (seção 3); sem nenhuma das duas, o mostrador exibe "--" na temperatura.</li>
 <li><strong>Localização</strong> (TimeCapsule Companion: Android; no iPhone, "Durante o Uso do App"): usada apenas
 enquanto o app do celular está aberto, para obter a temperatura. Você pode negá-la; nesse caso o app não consegue exibir
 nem enviar a temperatura.</li>
